@@ -1,0 +1,247 @@
+﻿* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6fa;
+    color: #253047;
+    line-height: 1.5;
+}
+
+.topbar {
+    background: #ffffff;
+    border-bottom: 1px solid #e5e9f0;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #263f70;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.brand h1 {
+    font-size: 19px;
+    color: #24385f;
+}
+
+.brand p,
+.section-heading p,
+.chart-card > p {
+    color: #788398;
+    font-size: 13px;
+}
+
+.status {
+    color: #39775b;
+    background: #eaf6ef;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #43a477;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.container {
+    max-width: 1200px;
+    width: 90%;
+    margin: 35px auto;
+}
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.eyebrow {
+    color: #5678b2;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.welcome h2 {
+    color: #24385f;
+    font-size: 28px;
+    margin-bottom: 7px;
+}
+
+.welcome > div > p:last-child {
+    color: #788398;
+    font-size: 14px;
+}
+
+.date-label {
+    background: white;
+    border: 1px solid #e5e9f0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: #53627c;
+    white-space: nowrap;
+}
+
+.disclaimer {
+    background: #fff9e9;
+    border: 1px solid #f0dfad;
+    color: #75602b;
+    border-radius: 9px;
+    padding: 14px 17px;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.section-heading {
+    margin-bottom: 15px;
+}
+
+.section-heading h3,
+.chart-card h3,
+.data-note h3 {
+    color: #293b5e;
+    font-size: 17px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.summary-card,
+.chart-card,
+.data-note {
+    background: white;
+    border: 1px solid #e8ebf1;
+    border-radius: 11px;
+    padding: 20px;
+    box-shadow: 0 3px 12px rgba(30, 50, 80, 0.035);
+}
+
+.card-label {
+    color: #778398;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.card-value {
+    color: #263f70;
+    font-size: 27px;
+    font-weight: bold;
+    margin: 13px 0 5px;
+}
+
+.card-note {
+    color: #929bad;
+    font-size: 11px;
+}
+
+.chart-heading {
+    margin-top: 35px;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.chart-card h3 {
+    margin-bottom: 4px;
+}
+
+.chart-card > p {
+    margin-bottom: 15px;
+}
+
+.chart-wide {
+    grid-column: span 2;
+}
+
+.chart-container {
+    height: 280px;
+    position: relative;
+}
+
+.chart-wide .chart-container {
+    height: 320px;
+}
+
+.data-note {
+    margin-top: 25px;
+}
+
+.data-note p {
+    color: #788398;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #929bad;
+    font-size: 12px;
+}
+
+@media (max-width: 950px) {
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .topbar,
+    .welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .welcome h2 {
+        font-size: 23px;
+    }
+
+    .summary-grid,
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-wide {
+        grid-column: span 1;
+    }
+
+    .chart-container,
+    .chart-wide .chart-container {
+        height: 250px;
+    }
+}

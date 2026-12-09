@@ -1,0 +1,126 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Data Insights</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">HDI</div>
+            <div>
+                <h1>Healthcare Data Insights</h1>
+                <p>Healthcare analytics dashboard</p>
+            </div>
+        </div>
+        <span class="status"><span class="status-dot"></span> Sample data loaded</span>
+    </header>
+
+    <main class="container">
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">DATA OVERVIEW</p>
+                <h2>Healthcare Performance Dashboard</h2>
+                <p>Explore monthly healthcare activity, performance, and patient experience.</p>
+            </div>
+            <div class="date-label">12-month sample dataset</div>
+        </section>
+
+        <section class="disclaimer">
+            <strong>Educational demonstration:</strong>
+            This dashboard uses fictional sample data. It does not contain real patient
+            information and is not intended for medical decision-making.
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <h3>Key performance indicators</h3>
+                <p>A summary of the sample healthcare dataset.</p>
+            </div>
+        </section>
+
+        <section class="summary-grid">
+            <article class="summary-card">
+                <p class="card-label">Total visits</p>
+                <p class="card-value" id="total-visits">Loading...</p>
+                <p class="card-note">All visits across 12 months</p>
+            </article>
+
+            <article class="summary-card">
+                <p class="card-label">Emergency visits</p>
+                <p class="card-value" id="emergency-visits">Loading...</p>
+                <p class="card-note">Emergency department visits</p>
+            </article>
+
+            <article class="summary-card">
+                <p class="card-label">Average wait time</p>
+                <p class="card-value" id="average-wait">Loading...</p>
+                <p class="card-note">Minutes per visit</p>
+            </article>
+
+            <article class="summary-card">
+                <p class="card-label">Readmission rate</p>
+                <p class="card-value" id="readmission-rate">Loading...</p>
+                <p class="card-note">Average percentage</p>
+            </article>
+
+            <article class="summary-card">
+                <p class="card-label">Patient satisfaction</p>
+                <p class="card-value" id="satisfaction">Loading...</p>
+                <p class="card-note">Average score out of 100</p>
+            </article>
+        </section>
+
+        <section class="section-heading chart-heading">
+            <div>
+                <h3>Data visualizations</h3>
+                <p>Compare healthcare trends throughout the year.</p>
+            </div>
+        </section>
+
+        <section class="charts-grid">
+            <article class="chart-card chart-wide">
+                <h3>Monthly healthcare visits</h3>
+                <p>Total visits compared with emergency visits.</p>
+                <div class="chart-container">
+                    <canvas id="visitsChart"></canvas>
+                </div>
+            </article>
+
+            <article class="chart-card">
+                <h3>Average wait time</h3>
+                <p>Average wait time in minutes by month.</p>
+                <div class="chart-container">
+                    <canvas id="waitChart"></canvas>
+                </div>
+            </article>
+
+            <article class="chart-card">
+                <h3>Patient experience</h3>
+                <p>Average satisfaction score by month.</p>
+                <div class="chart-container">
+                    <canvas id="satisfactionChart"></canvas>
+                </div>
+            </article>
+        </section>
+
+        <section class="data-note">
+            <h3>Understanding the data</h3>
+            <p>
+                The charts summarize the sample dataset to make patterns easier to
+                explore. A change in a metric does not establish its cause or indicate
+                that a healthcare outcome is better or worse.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Healthcare Data Insights | College Software Development Project</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
