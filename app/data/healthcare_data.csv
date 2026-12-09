@@ -1,0 +1,13 @@
+﻿month,total_visits,emergency_visits,avg_wait_minutes,readmission_rate,satisfaction_score
+January,1200,310,34,8.2,87
+February,1150,295,32,7.9,88
+March,1320,340,38,8.5,85
+April,1280,325,36,8.1,86
+May,1400,360,35,7.8,89
+June,1450,375,33,7.6,90
+July,1510,390,37,8.0,87
+August,1480,380,35,7.7,89
+September,1380,350,31,7.5,91
+October,1550,400,34,7.9,88
+November,1600,415,36,8.1,87
+December,1520,395,32,7.6,90

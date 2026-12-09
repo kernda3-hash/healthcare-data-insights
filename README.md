@@ -1,13 +1,14 @@
-# healthcare-data-insights
+# Healthcare Data Insights (HDI)
+
 ## Project Description
 
-Healthcare Data Insights is a web-based application designed to make healthcare data easier to understand through interactive visualizations, statistical analysis, and AI-generated explanations.
+Healthcare Data Insights (HDI) is a web-based application designed to make healthcare data easier to understand through interactive visualizations, statistical analysis, and future AI-generated explanations.
 
-The application uses sample healthcare datasets to help users explore information, identify trends, and better understand statistical findings without needing advanced data analysis experience.
+The application uses synthetic healthcare datasets to help users explore information, identify trends, and understand statistical findings without needing advanced data analysis experience.
 
 ## Problem Being Solved
 
-Healthcare datasets can contain large amounts of information that are difficult to interpret. Healthcare Data Insights aims to make this information more accessible by organizing data and presenting it through understandable charts, statistics, and explanations.
+Healthcare datasets can contain large amounts of information that are difficult to interpret. Healthcare Data Insights makes this information more accessible by organizing data and presenting it through understandable charts, statistics, and summaries.
 
 ## Target Users
 
@@ -17,66 +18,203 @@ Healthcare datasets can contain large amounts of information that are difficult 
 - Healthcare educators
 - Individuals interested in healthcare data analysis
 
-## Core Features
+## Current Features
 
-1. **Healthcare Dataset Management:** Load, process, organize, and filter sample healthcare datasets.
-2. **Interactive Data Visualizations:** Display healthcare information through interactive charts and graphs.
-3. **Statistical Analysis:** Calculate summary statistics and identify patterns and trends.
-4. **AI-Generated Explanations:** Provide plain-language explanations of statistical findings and data patterns.
+The current minimum viable product (MVP) includes:
+
+- A healthcare analytics dashboard.
+- Five summary statistics:
+  - Total visits
+  - Emergency visits
+  - Average wait time
+  - Readmission rate
+  - Patient satisfaction
+- Interactive charts showing monthly healthcare trends.
+- A Flask backend with API endpoints.
+- Synthetic sample healthcare data.
+- Automated tests using pytest.
+- Docker configuration for running the application in a container.
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| HTML | Frontend structure |
-| CSS | Frontend styling |
-| JavaScript | Interactive functionality |
-| Python / Flask | Backend development |
-| SQLite | Database |
+| Python | Main programming language |
+| Flask | Backend web framework |
 | Pandas | Data processing and analysis |
-| Chart.js | Data visualization |
-| AI API | AI-generated explanations |
+| HTML | Dashboard structure |
+| CSS | Dashboard styling |
+| JavaScript | Dashboard functionality |
+| Chart.js | Interactive charts |
+| pytest | Automated testing |
 | Docker | Containerization |
-| GitHub Actions | Automated testing and CI/CD |
-| Google Cloud Run | Application deployment |
+| Google Cloud Run | Planned cloud deployment |
 
-## AI Integration
+## Project Structure
 
-AI will help users understand healthcare data by generating plain-language explanations of statistical findings and identifying relevant patterns within selected datasets.
+```text
+healthcare-data-insights/
+|
+|-- app/
+|   |-- data/
+|   |   |-- healthcare_data.csv
+|   |
+|   |-- static/
+|   |   |-- css/
+|   |   |   |-- style.css
+|   |   |
+|   |   |-- js/
+|   |       |-- dashboard.js
+|   |
+|   |-- templates/
+|       |-- index.html
+|
+|-- tests/
+|   |-- test_app.py
+|
+|-- app.py
+|-- Dockerfile
+|-- .dockerignore
+|-- requirements.txt
+|-- README.md
+```
 
-AI-generated information will be used for educational and informational purposes, not medical diagnoses or treatment recommendations.
+## Running the Application Locally
 
-## Minimum Viable Product (MVP)
+### Requirements
 
-The initial version will include:
+- Python 3.12 or newer
+- pip
 
-- Loading sample healthcare datasets.
-- Processing and organizing dataset information.
-- Displaying interactive charts.
-- Calculating basic statistical summaries.
-- Providing an initial user-friendly dashboard.
+### 1. Clone the repository
 
-## Future Development
+```bash
+git clone https://github.com/kernda3-hash/healthcare-data-insights.git
+cd healthcare-data-insights
+```
 
-The completed application will expand upon the MVP by including:
+### 2. Create a virtual environment
 
-- Additional dataset filtering options.
-- More advanced data trend analysis.
-- AI-generated data explanations.
-- Improved statistical interpretation.
-- Additional testing and interface improvements.
-- Cloud deployment.
+```bash
+python -m venv .venv
+```
 
-## Development Methodology
+### 3. Activate the virtual environment
 
-This project follows an Agile development approach using Jira for project planning and sprint management and Confluence for project documentation.
+Windows PowerShell:
 
-- **Sprint 1:** MVP Construction – Unit 12.
-- **Sprint 2:** Final Application Development – Unit 14.
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 4. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 5. Start the application
+
+```bash
+python app.py
+```
+
+Open the following address in your browser:
+
+`http://127.0.0.1:5000`
+
+## API Endpoints
+
+| Endpoint | Description |
+|---|---|
+| `/` | Displays the healthcare dashboard |
+| `/api/summary` | Returns calculated healthcare summary statistics |
+| `/api/trends` | Returns monthly healthcare data for the charts |
+
+## Automated Testing
+
+The project uses pytest to test the Flask application and its API endpoints.
+
+Run the tests with:
+
+```bash
+python -m pytest -v
+```
+
+The current test suite contains four tests covering:
+
+- Homepage loading
+- Summary API response
+- Trends API response
+- Dashboard content
+
+**Current test result: 4 tests passed.**
+
+## Running with Docker
+
+Docker can be used to build and run the application in a container.
+
+### 1. Build the Docker image
+
+```bash
+docker build -t healthcare-data-insights .
+```
+
+### 2. Run the container
+
+```bash
+docker run --rm -d -p 8080:8080 --name hdi-dashboard healthcare-data-insights
+```
+
+### 3. Open the application
+
+`http://localhost:8080`
+
+### 4. Stop the container
+
+```bash
+docker stop hdi-dashboard
+```
+
+The Docker image and running container have been tested locally. The dashboard and summary API both worked successfully through the container.
+
+## Data Privacy and Limitations
+
+This project uses synthetic sample healthcare data created for educational and demonstration purposes. It does not use real patient records or identifiable health information.
+
+The dashboard is an educational analytics tool. Its statistics should not be treated as medical advice or used to make decisions about individual patients.
+
+## AI Tools and Development
+
+AI tools have supported parts of the project development process, including planning, application architecture, debugging, and documentation.
+
+ChatGPT was used as a support tool for discussing the application structure, troubleshooting errors, and reviewing implementation decisions.
+
+GitHub Copilot usage and examples of its code suggestions will be documented as it is used during development. AI-generated suggestions are reviewed and tested before being included in the project.
+
+## Agile Development
+
+The project is being developed using an Agile approach. Work is organized into user stories and tracked through Jira. Development is performed on feature branches, with changes reviewed before being merged into the main branch.
+
+Project planning and progress documentation are maintained in Confluence.
 
 ## Project Status
 
-Currently in the planning and design phase.
+**Current status: MVP development**
 
-This repository will contain the source code, documentation, and development resources as the project progresses.
-:::
+### Completed
+
+- Flask backend and API endpoints.
+- Synthetic healthcare dataset.
+- Dashboard interface.
+- Summary statistics and interactive charts.
+- Four passing automated tests.
+- Docker image build and local container testing.
+- Updated project structure and documentation.
+
+### Remaining Development Goals
+
+- Complete GitHub branch and pull request workflow.
+- Update Jira and Confluence project documentation.
+- Attempt deployment to Google Cloud Run.
+- Continue improving the dashboard and documenting development decisions.
