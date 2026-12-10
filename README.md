@@ -200,21 +200,35 @@ Project planning and progress documentation are maintained in Confluence.
 
 ## Project Status
 
-**Current status: MVP development**
+**Current status: Minimum Viable Product (MVP) completed and deployed.**
 
 ### Completed
 
 - Flask backend and API endpoints.
 - Synthetic healthcare dataset.
-- Dashboard interface.
-- Summary statistics and interactive charts.
+- Interactive dashboard with summary statistics and charts.
 - Four passing automated tests.
 - Docker image build and local container testing.
-- Updated project structure and documentation.
+- GitHub feature branch and pull request workflow.
+- Google Cloud Run deployment.
+- Live dashboard and API verification.
+- Project documentation in README.
+
+### Google Cloud Deployment
+
+The application is deployed using Google Cloud Run.
+
+**Live application:** https://healthcare-data-insights-1004967018283.us-central1.run.app
+
+**Deployment process:**
+1. Built the Docker image using Google Cloud Build.
+2. Stored the image in Google Artifact Registry.
+3. Deployed the container to Google Cloud Run in the `us-central1` region.
+4. Verified the deployment using the `/api/summary` endpoint, which returned HTTP 200.
 
 ### Remaining Development Goals
 
-- Complete GitHub branch and pull request workflow.
-- Update Jira and Confluence project documentation.
-- Attempt deployment to Google Cloud Run.
-- Continue improving the dashboard and documenting development decisions.
+- Continue improving the dashboard.
+- Maintain Jira and Confluence project documentation.
+- Expand automated testing and application features.
+- Develop additional healthcare analytics capabilities.
