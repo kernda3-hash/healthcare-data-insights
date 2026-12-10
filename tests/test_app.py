@@ -45,3 +45,28 @@ def test_homepage_contains_dashboard_content(client):
     assert b"Average wait time" in response.data
     assert b"Readmission rate" in response.data
     assert b"Patient satisfaction" in response.data
+def test_trends_endpoint_returns_complete_monthly_data(client):
+    response = client.get("/api/trends")
+
+    assert response.status_code == 200
+
+    data = response.get_json()
+    expected_months = [
+        "January", "February", "March", "April",
+        "May", "June", "July", "August",
+        "September", "October", "November", "December",
+    ]
+    expected_fields = {
+        "months",
+        "total_visits",
+        "emergency_visits",
+        "average_wait_minutes",
+        "readmission_rate",
+        "satisfaction_score",
+    }
+
+    assert expected_fields.issubset(data)
+    assert data["months"] == expected_months
+
+    for field in expected_fields - {"months"}:
+        assert len(data[field]) == 12
