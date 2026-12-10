@@ -188,47 +188,130 @@ The dashboard is an educational analytics tool. Its statistics should not be tre
 
 AI tools have supported parts of the project development process, including planning, application architecture, debugging, and documentation.
 
-ChatGPT was used as a support tool for discussing the application structure, troubleshooting errors, and reviewing implementation decisions.
+# Healthcare Data Insights (HDI)
 
-GitHub Copilot usage and examples of its code suggestions will be documented as it is used during development. AI-generated suggestions are reviewed and tested before being included in the project.
+## Project Description
 
-## Agile Development
+Healthcare Data Insights (HDI) is a web-based application designed to make healthcare data easier to understand through interactive visualizations, statistical analysis, and future AI-generated explanations.
 
-The project is being developed using an Agile approach. Work is organized into user stories and tracked through Jira. Development is performed on feature branches, with changes reviewed before being merged into the main branch.
+The application uses synthetic healthcare datasets to help users explore information, identify trends, and understand statistical findings without needing advanced data analysis experience.
 
-Project planning and progress documentation are maintained in Confluence.
+## Problem Being Solved
 
-## Project Status
+Healthcare datasets can contain large amounts of information that are difficult to interpret. Healthcare Data Insights makes this information more accessible by organizing data and presenting it through understandable charts, statistics, and summaries.
 
-**Current status: Minimum Viable Product (MVP) completed and deployed.**
+## Target Users
 
-### Completed
+- Healthcare students
+- Biology students
+- Researchers
+- Healthcare educators
+- Individuals interested in healthcare data analysis
 
-- Flask backend and API endpoints.
-- Synthetic healthcare dataset.
-- Interactive dashboard with summary statistics and charts.
-- Four passing automated tests.
-- Docker image build and local container testing.
-- GitHub feature branch and pull request workflow.
-- Google Cloud Run deployment.
-- Live dashboard and API verification.
-- Project documentation in README.
+## Current Features
 
-### Google Cloud Deployment
+The current minimum viable product (MVP) includes:
 
-The application is deployed using Google Cloud Run.
+- A healthcare analytics dashboard.
+- Five summary statistics:
+  - Total visits
+  - Emergency visits
+  - Average wait time
+  - Readmission rate
+  - Patient satisfaction
+- Interactive charts showing monthly healthcare trends.
+- A Flask backend with API endpoints.
+- Synthetic sample healthcare data.
+- Automated tests using pytest.
+- Docker configuration for running the application in a container.
+- Deployment through Google Cloud Run.
 
-**Live application:** https://healthcare-data-insights-1004967018283.us-central1.run.app
+## Technology Stack
 
-**Deployment process:**
-1. Built the Docker image using Google Cloud Build.
-2. Stored the image in Google Artifact Registry.
-3. Deployed the container to Google Cloud Run in the `us-central1` region.
-4. Verified the deployment using the `/api/summary` endpoint, which returned HTTP 200.
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Flask | Backend web framework |
+| Pandas | Data processing and analysis |
+| HTML | Dashboard structure |
+| CSS | Dashboard styling |
+| JavaScript | Dashboard functionality |
+| Chart.js | Interactive charts |
+| pytest | Automated testing |
+| Docker | Containerization |
+| Google Cloud Build | Container image building |
+| Google Artifact Registry | Container image storage |
+| Google Cloud Run | Cloud deployment |
+| GitHub | Version control and collaboration |
+| Jira | Agile task management |
+| Confluence | Project documentation |
+| GitHub Copilot | AI-assisted coding and testing |
+| ChatGPT | AI-assisted planning, debugging, and documentation |
 
-### Remaining Development Goals
+## Project Structure
 
-- Continue improving the dashboard.
-- Maintain Jira and Confluence project documentation.
-- Expand automated testing and application features.
-- Develop additional healthcare analytics capabilities.
+```text
+healthcare-data-insights/
+|
+|-- app/
+|   |-- data/
+|   |   |-- healthcare_data.csv
+|   |
+|   |-- static/
+|   |   |-- css/
+|   |   |   |-- style.css
+|   |   |
+|   |   |-- js/
+|   |       |-- dashboard.js
+|   |
+|   |-- templates/
+|       |-- index.html
+|
+|-- tests/
+|   |-- test_app.py
+|
+|-- app.py
+|-- Dockerfile
+|-- .dockerignore
+|-- requirements.txt
+|-- README.md
+```
+
+## Running the Application Locally
+
+### Requirements
+
+- Python 3.12 or newer
+- pip
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/kernda3-hash/healthcare-data-insights.git
+cd healthcare-data-insights
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### 3. Activate the virtual environment
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 4. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 5. Start the application
+
+```bash
+python
