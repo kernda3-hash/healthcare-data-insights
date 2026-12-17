@@ -1,4 +1,5 @@
-﻿async function loadDashboard() {
+﻿
+async function loadDashboard() {
     try {
         const [summaryResponse, trendsResponse] = await Promise.all([
             fetch("/api/summary"),
@@ -31,9 +32,103 @@
         createWaitChart(trends);
         createSatisfactionChart(trends);
 
+        await Promise.all([
+            loadMonthlyData(),
+            loadInsights()
+        ]);
+
+        document.getElementById("month-select").addEventListener(
+            "change",
+            loadMonthlyData
+        );
+
     } catch (error) {
         console.error("Dashboard error:", error);
         document.querySelector(".status").textContent = "Unable to load data";
+    }
+}
+
+
+// Load statistics for the selected month
+async function loadMonthlyData() {
+    const month = document.getElementById("month-select").value;
+    const errorMessage = document.getElementById("monthly-error");
+
+    try {
+        errorMessage.textContent = "";
+
+        const response = await fetch(
+            "/api/monthly?month=" + encodeURIComponent(month)
+        );
+
+        if (!response.ok) {
+            throw new Error("Monthly data could not be loaded.");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("month-total-visits").textContent =
+            data.total_visits.toLocaleString();
+
+        document.getElementById("month-emergency-visits").textContent =
+            data.emergency_visits.toLocaleString();
+
+        document.getElementById("month-average-wait").textContent =
+            data.average_wait_minutes + " min";
+
+        document.getElementById("month-readmission-rate").textContent =
+            data.readmission_rate + "%";
+
+        document.getElementById("month-satisfaction").textContent =
+            data.satisfaction_score + "/100";
+
+    } catch (error) {
+        console.error("Monthly data error:", error);
+        errorMessage.textContent = "Unable to load statistics for this month.";
+    }
+}
+
+
+// Load automatically calculated data insights
+async function loadInsights() {
+    try {
+        const response = await fetch("/api/insights");
+
+        if (!response.ok) {
+            throw new Error("Insights could not be loaded.");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("highest-satisfaction").textContent =
+            data.highest_satisfaction.value + "/100";
+
+        document.getElementById("satisfaction-month").textContent =
+            data.highest_satisfaction.month;
+
+        document.getElementById("longest-wait").textContent =
+            data.longest_wait.value + " min";
+
+        document.getElementById("wait-month").textContent =
+            data.longest_wait.month;
+
+        document.getElementById("highest-readmission").textContent =
+            data.highest_readmission.value + "%";
+
+        document.getElementById("readmission-month").textContent =
+            data.highest_readmission.month;
+
+    } catch (error) {
+        console.error("Insights error:", error);
+
+        document.getElementById("highest-satisfaction").textContent =
+            "Unavailable";
+
+        document.getElementById("longest-wait").textContent =
+            "Unavailable";
+
+        document.getElementById("highest-readmission").textContent =
+            "Unavailable";
     }
 }
 
