@@ -1,4 +1,5 @@
-﻿* {
+﻿
+* {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -214,9 +215,72 @@ footer {
     font-size: 12px;
 }
 
+/* Monthly data explorer */
+.monthly-section {
+    background: white;
+    border: 1px solid #e8ebf1;
+    border-radius: 11px;
+    padding: 20px;
+    box-shadow: 0 3px 12px rgba(30, 50, 80, 0.035);
+}
+
+.monthly-section label {
+    display: block;
+    color: #53627c;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.monthly-section select {
+    width: 100%;
+    max-width: 300px;
+    padding: 11px;
+    border: 1px solid #dce2ec;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #253047;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.monthly-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.monthly-grid .summary-card {
+    background: #f8faff;
+    box-shadow: none;
+}
+
+/* Automated insights */
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.insight-card {
+    border-left: 4px solid #5678b2;
+}
+
+.error-message {
+    color: #b33a3a;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* Responsive layout */
 @media (max-width: 950px) {
-    .summary-grid {
+    .summary-grid,
+    .monthly-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .insights-grid {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -232,7 +296,8 @@ footer {
     }
 
     .summary-grid,
-    .charts-grid {
+    .charts-grid,
+    .monthly-grid {
         grid-template-columns: 1fr;
     }
 
@@ -245,3 +310,4 @@ footer {
         height: 250px;
     }
 }
+```

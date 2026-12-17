@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -74,6 +75,84 @@
             </article>
         </section>
 
+        <!-- Monthly data explorer -->
+        <section class="section-heading">
+            <div>
+                <h3>Monthly data explorer</h3>
+                <p>Select a month to explore its healthcare statistics.</p>
+            </div>
+        </section>
+
+        <section class="monthly-section">
+            <label for="month-select">Select a month:</label>
+            <select id="month-select">
+                <option value="January">January</option>
+                <option value="February">February</option>
+                <option value="March">March</option>
+                <option value="April">April</option>
+                <option value="May">May</option>
+                <option value="June">June</option>
+                <option value="July">July</option>
+                <option value="August">August</option>
+                <option value="September">September</option>
+                <option value="October">October</option>
+                <option value="November">November</option>
+                <option value="December">December</option>
+            </select>
+
+            <div class="monthly-grid">
+                <article class="summary-card">
+                    <p class="card-label">Total visits</p>
+                    <p class="card-value" id="month-total-visits">Loading...</p>
+                </article>
+                <article class="summary-card">
+                    <p class="card-label">Emergency visits</p>
+                    <p class="card-value" id="month-emergency-visits">Loading...</p>
+                </article>
+                <article class="summary-card">
+                    <p class="card-label">Average wait</p>
+                    <p class="card-value" id="month-average-wait">Loading...</p>
+                </article>
+                <article class="summary-card">
+                    <p class="card-label">Readmission rate</p>
+                    <p class="card-value" id="month-readmission-rate">Loading...</p>
+                </article>
+                <article class="summary-card">
+                    <p class="card-label">Patient satisfaction</p>
+                    <p class="card-value" id="month-satisfaction">Loading...</p>
+                </article>
+            </div>
+            <p id="monthly-error" class="error-message" role="alert"></p>
+        </section>
+
+        <!-- Automated data insights -->
+        <section class="section-heading">
+            <div>
+                <h3>Automated data insights</h3>
+                <p>Important patterns identified from the sample dataset.</p>
+            </div>
+        </section>
+
+        <section class="insights-grid">
+            <article class="summary-card insight-card">
+                <p class="card-label">Highest satisfaction</p>
+                <p class="card-value" id="highest-satisfaction">Loading...</p>
+                <p class="card-note" id="satisfaction-month"></p>
+            </article>
+
+            <article class="summary-card insight-card">
+                <p class="card-label">Longest wait time</p>
+                <p class="card-value" id="longest-wait">Loading...</p>
+                <p class="card-note" id="wait-month"></p>
+            </article>
+
+            <article class="summary-card insight-card">
+                <p class="card-label">Highest readmission</p>
+                <p class="card-value" id="highest-readmission">Loading...</p>
+                <p class="card-note" id="readmission-month"></p>
+            </article>
+        </section>
+
         <section class="section-heading chart-heading">
             <div>
                 <h3>Data visualizations</h3>
@@ -124,3 +203,4 @@
     <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
 </body>
 </html>
+```
